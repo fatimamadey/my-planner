@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #2A1F1A;
+  --card: #3D2E24;
+  --accent-1: #C99A7C;
+  --accent-2: #E8C9A8;
+  --accent-3: #D4A96A;
+  --text: #F5EAE0;
+  --text-light: #A89585;
+  --border: #4E3D31;
+  --success: #8FBF82;
+  --danger: #D98A8A;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-accent-1: var(--accent-1);
+  --color-accent-2: var(--accent-2);
+  --color-accent-3: var(--accent-3);
+  --color-text: var(--text);
+  --color-text-light: var(--text-light);
+  --color-border: var(--border);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+::selection {
+  background: var(--accent-3);
+  color: var(--text);
+}
+
+input, textarea {
+  outline: none;
+}
+
+input:focus, textarea:focus {
+  border-color: var(--accent-1);
+}
+
+/* Custom scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--text-light);
+}
+
+/* Google Calendar event hover labels */
+.gcal-event-group:hover path {
+  opacity: 0.7 !important;
+}
+.gcal-event-group:hover .gcal-label {
+  opacity: 1 !important;
+  transition: opacity 0.2s ease;
+}
+.gcal-event-group {
+  cursor: pointer;
+}
+
+/* Focus mode dimming */
+.focus-active > aside {
+  filter: blur(2px) brightness(0.85);
+  pointer-events: none;
+  transition: filter 0.5s ease;
+}
+
+/* Focus event glow animation */
+.focus-event-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.3; }
+}
